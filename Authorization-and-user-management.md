@@ -1,0 +1,1 @@
+vangogh uses a permissions based authorization model. Each user has a specific role, each role has a set of permissions and upon successful authentication - user session get permissions assigned to the user role.
