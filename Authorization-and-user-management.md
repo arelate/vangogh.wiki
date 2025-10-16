@@ -1,12 +1,22 @@
-`vangogh` uses a authentication and authorization model based on permissions. Each user has a specific role, each role has a set of permissions and upon successful authentication - a session is created and assigned permissions available to that user's role.
+`vangogh` uses a authentication and authorization model based on permissions. Each user has a specific role, each role has a set of permissions and upon successful authentication - a session is created and is granted permissions available to that user's role.
 
 # vangogh roles
 
-`vangogh` supports the following roles:
+`vangogh` has the following permission groups:
 
-- `admin`: can browse (see Updates, Search, product pages), can see and download owned products, can use API and clients (e.g. `theo`), can write GOG.com account data (e.g. wishlist and account tags), can access debug data
-- `user`: can browse (see Updates, Search, product pages), can see and download owned products, can use API and clients (e.g. `theo`)
-- `demo`: can browse (see Updates, Search, product pages). Cannot see or download owned products, nor use API or clients. 
+- `Browse`: grants access to Updates, Search pages and product details (excluding downloads)
+- `Downloads`: grants ability to see and download owned products
+- `API`: grants API access and ability to use clients, e.g. `theo`
+- `GOG`: grants read and write access to GOG.com account data, e.g. wishlist and account tags
+- `Debug`: grants access to debug data, e.g. logs and product debug data
+
+`vangogh` has the following roles that grant persmissions:
+
+|Role|Browse|Downloads|API|GOG|Debug|
+|-|-|-|-|-|-|
+|`admin`|✅|✅|✅|✅|✅|
+|`user`|✅|✅|✅|❌|❌|
+|`demo`|✅|❌|❌|❌|❌|
 
 The source of truth for roles and permissions is [located here](https://github.com/arelate/vangogh/blob/main/perm/permissions.go).
 
@@ -43,3 +53,6 @@ There is no command to change user role. In order to change user role you'll nee
 ## Listing all users and their roles
 
 To list all users and their roles, run vangogh users -action list`.
+
+# Additional information
+
