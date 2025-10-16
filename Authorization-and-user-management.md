@@ -1,1 +1,45 @@
-vangogh uses a permissions based authorization model. Each user has a specific role, each role has a set of permissions and upon successful authentication - user session get permissions assigned to the user role.
+`vangogh` uses a authentication and authorization model based on permissions. Each user has a specific role, each role has a set of permissions and upon successful authentication - a session is created and assigned permissions available to that user's role.
+
+# vangogh roles
+
+`vangogh` supports the following roles:
+
+- `admin`: can browse (see Updates, Search, product pages), can see and download owned products, can use API and clients (e.g. `theo`), can write GOG.com account data (e.g. wishlist and account tags), can access debug data
+- `user`: can browse (see Updates, Search, product pages), can see and download owned products, can use API and clients (e.g. `theo`)
+- `demo`: can browse (see Updates, Search, product pages). Cannot see or download owned products, nor use API or clients. 
+
+The source of truth for roles and permissions is [located here](https://github.com/arelate/vangogh/blob/main/perm/permissions.go).
+
+# vangogh authorization and GOG.com games sharing guidelines
+
+`vangogh` assumes you follow GOG.com [games sharing guidelines](https://support.gog.com/hc/en-us/articles/212184489-Can-I-share-games-with-others-?product=gog). Just like GOG.com, we trust you that this will not be abused. This means that user management is implemented as a set of CLI commands and has a bit of friction by design. There are no plans to build GUI or streamline user management at the moment. `vangogh` administrators would need to setup this once and this authorization model is expected to work without maintenance.
+
+# User management with CLI
+
+User management is implemented as CLI commands. All command examples below that say `vangogh users ...` mean `vangogh` binary. For example for `docker compose` installation you would execute this as `docker compose exec vangogh vangogh users ...`. 
+
+## Creating vangogh users
+
+To create users run `vangogh users -action create -username {username} -password {password} -role {role}`. All three parameters are required. `{username}` is a desired username, e.g. `john_smith`, `{password}` is a desired password, e.g. `my9-secure-password#` and `{role}` is `admin`, `user` or `demo`. 
+
+`vangogh` doesn't enforce password requirements (other than requiring it). If in doubt, use [best practices](https://www.cisa.gov/secure-our-world/use-strong-passwords).
+
+`vangogh` doesn't store passwords, and there is no way to display or recover original password. Make sure to safe password in a safe place as it will be required for all other operations.
+
+## Changing user password
+
+To change password run `vangogh users -action change-password -username {username} -password {password} -new-password {new-password}`. All three parameters are required.
+
+## Deleting a user
+
+To delete a user run `vangogh users -action delete -username {username} -password {password}`. Both parameters are required.
+
+When deleting a user all this user sessions will be cleared and this user will be logged out in all browsers and client.
+
+## Changing user role
+
+There is no command to change user role. In order to change user role you'll need to delete that user and create with a desired role.
+
+## Listing all users and their roles
+
+To list all users and their roles, run vangogh users -action list`.
