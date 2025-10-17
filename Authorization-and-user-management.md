@@ -1,5 +1,7 @@
 `vangogh` uses a authentication and authorization model based on permissions. Each user has a specific role, each role has a set of permissions and upon successful authentication - a session is created and is granted permissions available to that user's role.
 
+All `vangogh` content pages require authentication and some require authorization (user role must allow visiting that page). That means that at least one user needs to be present in order to access `vangogh`.
+
 # vangogh roles
 
 `vangogh` has the following permission groups:
@@ -52,7 +54,18 @@ There is no command to change user role. In order to change user role you'll nee
 
 ## Listing all users and their roles
 
-To list all users and their roles, run vangogh users -action list`.
+To list all users and their roles, run `vangogh users -action list`.
 
 # Additional information
 
+## All content pages require authentication
+
+Previously, `vangogh` didn't have any authentication requirements and most pages were accessible without any credentials. This is no longer true and all content pages require authentication, and some require proper authorization, e.g. downloads or debug data.
+
+## User sessions - duration, sharing, logging out
+
+User sessions are created for 90 days and expire after that. Every successful authentication would return session key that would be the same for the same user on different devices. What that means is that logging out on one device would also log that user out on all other devices. This behaviour might change in the future. 
+
+## Connecting theo to vangogh
+
+`theo` v0.3.17 and older have implemented support for vangogh authentication (for users with `API` and `Downloads` access permissions). Check out the [instructions to connect theo to vangogh](https://github.com/arelate/theo?tab=readme-ov-file#configure-theo-to-connect-to-vangogh).
