@@ -32,19 +32,19 @@ User management is implemented as CLI commands. All command examples below that 
 
 ## Creating vangogh users
 
-To create users run `vangogh users -action create -username {username} -password {password} -role {role}`. All three parameters are required. `{username}` is a desired username, e.g. `john_smith`, `{password}` is a desired password, e.g. `my9-secure-password#` and `{role}` is `admin`, `user` or `demo`. 
+To create users run `vangogh users -create -username {username} -password {password} -role {role}`. All three parameters are required. `{username}` is a desired username, e.g. `john_smith`, `{password}` is a desired password, e.g. `my9-secure-password#` and `{role}` is `admin`, `user` or `demo`. 
 
 `vangogh` doesn't enforce password requirements (other than requiring it). If in doubt, use [best practices](https://www.cisa.gov/secure-our-world/use-strong-passwords).
 
-`vangogh` doesn't store passwords, and there is no way to display or recover original password. Make sure to safe password in a safe place as it will be required for all other operations.
+`vangogh` doesn't store passwords, and there is no way to display or recover original password. Make sure to store password in a safe place as it will be required for all other operations.
 
 ## Changing user password
 
-To change password run `vangogh users -action change-password -username {username} -password {password} -new-password {new-password}`. All three parameters are required.
+To change password run `vangogh users -change-password -username {username} -password {password} -new-password {new-password}`. All three parameters are required.
 
 ## Deleting a user
 
-To delete a user run `vangogh users -action delete -username {username} -password {password}`. Both parameters are required.
+To delete a user run `vangogh users -delete -username {username} -password {password}`. Both parameters are required.
 
 When deleting a user all this user sessions will be cleared and this user will be logged out in all browsers and client.
 
@@ -54,7 +54,7 @@ There is no command to change user role. In order to change user role you'll nee
 
 ## Listing all users and their roles
 
-To list all users and their roles, run `vangogh users -action list`.
+To list all users and their roles, run `vangogh users -list`.
 
 # Additional information
 
