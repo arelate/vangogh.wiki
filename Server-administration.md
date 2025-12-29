@@ -1,17 +1,22 @@
-# Setting up GOG.com authorization with cookies.txt
+# Setting up GOG.com authorization with browser cookies
 
 After you've installed `vangogh`, you need to authenticate GOG.com access by providing browser cookie data. 
 
-To do that you need to create `cookies.txt` in the `input` folder (see [docker installation](#Installation) - by default that's the `vangogh` application data root folder where all other subfolders like `metadata` are located), then follow [instructions here](https://github.com/boggydigital/coost#copying-session-cookies-from-an-existing-browser-session) to copy GOG.com request cookies into that file.
+To do that you need to run `import-cookies` command following [instructions here](https://github.com/boggydigital/coost?tab=readme-ov-file#importing-cookies-from-an-existing-browser-session) to copy GOG.com request cookies into that file.
 
-As a result, the content of `cookies.txt` should look like this:
+As a result, you'll see a `cookies_gog_com.json` in the `input` folder.
 
-```text
-gog.com
- cookie-header=paste copied GOG.com request headers here
-```
+If you want to de-authorize `vangogh` from accessing your remote GOG.com data - delete the `cookies_gog_com.json ` file. All the account specific data you'll have accumulated until that point will be preserved in `vangogh`.
 
-If you want to de-authorize `vangogh` from accessing your remote GOG.com data - delete the `cookies.txt` file. All the account specific data you'll have accumulated until that point will be preserved in `vangogh`.
+## Migrating to version 1.2.5+ from earlier versions
+
+In versions prior to 1.2.5 `vangogh` used different cookies file format. If you have `cookies.txt` in the `input` folder, follow these steps to migrate:
+
+- Open `cookies.txt` in the `input` folder
+- Copy cookies header you've added earlier (basically, everything _after_ `cookie-header=`, a `;` separated list of `name=value` pairs)
+- Run `import-cookies {PASTE COOKIES HEADER CONTENT FROM THE PREVIOUS STEP}`
+- If successful - you'll notice a new `cookie_gog_com.json` in the `input` folder
+- Alternatively - follow [instructions here](https://github.com/boggydigital/coost?tab=readme-ov-file#importing-cookies-from-an-existing-browser-session) to get the cookie header value to use with `import-cookies` command
 
 # Updating data
 
