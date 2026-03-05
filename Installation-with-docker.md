@@ -47,10 +47,30 @@ services:
     ports:
       # https://en.wikipedia.org/wiki/Vincent_van_Gogh
       - "1853:1853"
+    group_add:
+      - users
 ```
 - (move it to location of your choice, e.g. `/docker/vangogh` or remote server or anywhere else)
 - while in the directory with that config - pull the image with `docker compose pull`
 - start the service with `docker compose up -d`
 - assuming everything was setup correctly - `vangogh` will now be available at this location address, port 1853 (e.g. http://localhost:1853 for a local server installation)
 
+## Authentication
+
 `vangogh` requires authentication for most content pages - check out [Authorization and user management](https://github.com/arelate/vangogh/wiki/Authorization-and-user-management).
+
+## Volumes permissions
+
+`vangogh` Docker image is setup to run as [`nobody`](https://en.wikipedia.org/wiki/Nobody_(username)) user for security. This requires additional setup:
+
+1. Make sure that `compose.yml` file contains command to add that user to `users` group in the container (note the example above):
+
+```yaml
+    group_add:
+      - users
+```
+
+2. Make sure that `vangogh` host directories are shared with `nobody:users`. The easiest way to achieve this is with:
+
+- `chown -R nobody:users {host/vangogh/directory}` where {host/vangogh/directory} is the host directory you've mapped in `compose.yml`, e.g. /docker/vangogh in the example above. The command will apply ownership recursively so you can pick the common top-level directory.
+- `chmod -r 0775 {host/vangogh/directory}` where {host/vangogh/directory} is the same directory as described above (e.g. /docker/vangogh)
