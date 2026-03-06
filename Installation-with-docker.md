@@ -59,11 +59,11 @@ services:
 
 `vangogh` requires authentication for most content pages - check out [Authorization and user management](https://github.com/arelate/vangogh/wiki/Authorization-and-user-management).
 
-## Volumes permissions
+## Host directories - Docker volumes permissions
 
-`vangogh` Docker image is setup to run as [`nobody`](https://en.wikipedia.org/wiki/Nobody_(username)) user for security. This requires additional setup:
+`vangogh` Docker image is setup to run as [`nobody`](https://en.wikipedia.org/wiki/Nobody_(username)) user, following the [principle of least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege). This might require additional setup:
 
-1. Make sure that `compose.yml` file contains command to add that user to `users` group in the container (note the example above):
+1. Make sure that `compose.yml` file contains a command to add Docker container user (that is nobody) to `users` group in the container (note the example above):
 
 ```yaml
     group_add:
@@ -74,3 +74,5 @@ services:
 
 - `chown -R nobody:users {host/vangogh/directory}` where {host/vangogh/directory} is the host directory you've mapped in `compose.yml`, e.g. /docker/vangogh in the example above. The command will apply ownership recursively so you can pick the common top-level directory.
 - `chmod -r 0775 {host/vangogh/directory}` where {host/vangogh/directory} is the same directory as described above (e.g. /docker/vangogh)
+
+You might consider using [other ACL management solutions](https://www.osc.edu/resources/getting_started/howto/howto_manage_access_control_list_acls/howto_use_posix_acl) specific to your operating system. 
