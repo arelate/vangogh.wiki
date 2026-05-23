@@ -57,6 +57,12 @@ services:
 - start the service with `docker compose up -d`
 - assuming everything was setup correctly - `vangogh` will now be available at this location address, port 1853 (e.g. http://localhost:1853 for a local server installation)
 
+## Enabling login over insecure connections (http://)
+
+By default, vangogh assumes it's operating over secure connection (https://), however vangogh itself doesn't provide this capability. It is expected admin would set this up with a reverse-proxy (e.g. [caddy](https://caddyserver.com)). In order to enable login over insecure connections - make sure to provide the following environment variable in compose.yml: `VANGOGH_INSECURE-COOKIES=true`, see example above.
+
+Important: We don't strongly don't recommend exposing vangogh without proper secure connection setup to the Internet.
+
 ## Authentication
 
 `vangogh` requires authentication for most content pages - check out [Authorization and user management](https://github.com/arelate/vangogh/wiki/Authorization-and-user-management).
