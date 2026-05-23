@@ -13,6 +13,8 @@ services:
       - VANGOGH_OS=Windows # possible values: Windows, macOS, Linux
       - VANGOGH_LANG-CODE=en # see all possible values in https://github.com/arelate/southern_light/blob/main/gog_integration/languages.go  
       - VANGOGH_NO-PATCHES=true # this disables individual patches downloads
+    # Uncomment (remove leading # in the line below) to allow login over insecure connection (HTTP)
+    # - VANGOGH_INSECURE-COOKIES=true
     # Uncomment (remove leading # in the line below) to create a log file on every sync 
     # - VANGOGH_SYNC_DEBUG=true
     # DANGER ZONE: Please read downloads layouts documentation below!
