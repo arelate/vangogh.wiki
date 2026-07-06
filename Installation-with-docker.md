@@ -36,8 +36,8 @@ services:
       - /docker/vangogh/checksums:/var/lib/vangogh/checksums
       # images (hot storage)
       - /docker/vangogh/images:/var/lib/vangogh/images
-      # input (hot storage)
-      - /docker/vangogh:/var/lib/vangogh/input
+      # binaries (cold storage)
+      - /docker/vangogh/binaries:/var/lib/vangogh/binaries
       # description_images (hot storage)
       - /docker/vangogh/description_images:/var/lib/vangogh/description_images
       # logs (cold storage)
