@@ -44,8 +44,6 @@ services:
       - /docker/vangogh/logs:/var/lib/vangogh/logs
       # metadata (hot storage)
       - /docker/vangogh/metadata:/var/lib/vangogh/metadata
-      # output (hot storage)
-      - /docker/vangogh:/var/lib/vangogh/output
       # sharing timezone from the host
       - /etc/localtime:/etc/localtime:ro
       # certificates
